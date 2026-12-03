@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 198 18% 94%;
+    --foreground: 213 14% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 14% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 14% 15%;
+    --primary: 213 14% 17%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 200 16% 90%;
+    --secondary-foreground: 213 14% 18%;
+    --muted: 200 16% 90%;
+    --muted-foreground: 214 11% 37%;
+    --accent: 46 100% 60%;
+    --accent-foreground: 213 30% 12%;
+    --destructive: 6 62% 41%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 205 16% 84%;
+    --input: 205 16% 79%;
+    --ring: 213 20% 22%;
+    --radius: 0.75rem;
+
+    --ink: 213 14% 15%;
+    --ink-contrast: 0 0% 100%;
+    --shade: 213 14% 15%;
+    --scrim: 213 14% 15%;
+    --note-butter: 46 100% 60%;
+    --note-butter-deep: 36 90% 34%;
+    --note-butter-ink: 46 100% 29%;
+    --note-sky: 204 94% 55%;
+    --note-sky-deep: 206 88% 32%;
+    --note-coral: 9 96% 63%;
+    --note-coral-deep: 6 74% 38%;
+    --note-mint: 158 52% 42%;
+    --note-mint-deep: 161 72% 23%;
+  }
+
+  /* Night kitchen — the fridge door in a dark room. Same magnets, dark card stock. */
+  .dark {
+    --background: 220 22% 8%;
+    --foreground: 210 22% 92%;
+    --card: 220 16% 12%;
+    --card-foreground: 210 22% 92%;
+    --popover: 220 16% 12%;
+    --popover-foreground: 210 22% 92%;
+    --primary: 210 22% 92%;
+    --primary-foreground: 220 24% 9%;
+    --secondary: 219 15% 17%;
+    --secondary-foreground: 210 18% 88%;
+    --muted: 219 15% 17%;
+    --muted-foreground: 215 14% 66%;
+    --accent: 46 100% 60%;
+    --accent-foreground: 213 30% 10%;
+    --destructive: 6 72% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 218 14% 22%;
+    --input: 218 14% 28%;
+    --ring: 210 20% 82%;
+
+    --ink: 210 22% 92%;
+    --ink-contrast: 220 24% 9%;
+    --shade: 0 0% 0%;
+    --scrim: 0 0% 0%;
+
+    --note-butter: 46 100% 60%;
+    --note-butter-deep: 43 96% 66%;
+    --note-butter-ink: 45 100% 62%;
+    --note-sky: 204 94% 60%;
+    --note-sky-deep: 202 92% 70%;
+    --note-coral: 9 96% 66%;
+    --note-coral-deep: 8 96% 73%;
+    --note-mint: 158 55% 46%;
+    --note-mint-deep: 158 60% 62%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    caret-color: hsl(var(--ink));
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: hsl(var(--note-butter));
+    color: hsl(var(--accent-foreground));
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+    border: 2px solid hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  input[type="range"] {
+    accent-color: hsl(var(--ink));
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    box-shadow: 0 1px 2px hsl(var(--shade) / 0.25);
+  }
+}
+
+@layer components {
+  .magnet {
+    @apply rounded-[10px] border border-ink/10 bg-card shadow-[0_1px_2px_hsl(var(--shade)/0.1)];
+    transition:
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .magnet-docked {
+    @apply translate-y-px border-ink/15 shadow-none;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .magnet,
+  .magnet-docked {
+    transition: none;
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
